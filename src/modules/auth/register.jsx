@@ -137,7 +137,9 @@ const AUTH_CSS = `
 
 /* Field */
 .auth-field { margin-bottom:18px; position:relative; }
+.auth-input-wrap { position:relative; width:100%; }
 .auth-input {
+  display:block;
   width:100%;padding:13px 16px;
   background:var(--bg);
   border:1px solid var(--border);
@@ -158,9 +160,9 @@ const AUTH_CSS = `
 .auth-input-icon {
   position:absolute;right:14px;top:50%;transform:translateY(-50%);
   background:none;border:none;cursor:pointer;
-  color:var(--text-mute);padding:4px;
+  color:var(--text-mute);padding:4px;margin:0;line-height:0;
   transition:color .2s;
-  display:flex;align-items:center;
+  display:flex;align-items:center;justify-content:center;
 }
 .auth-input-icon:hover { color:var(--text); }
 
@@ -468,31 +470,35 @@ export default function Register() {
               {/* Password */}
               <div className="auth-field auth-anim-4">
                 <label className="auth-label">Password</label>
-                <input
-                  className="auth-input"
-                  type={showPassword ? 'text' : 'password'}
-                  value={password} onChange={e => setPassword(e.target.value)}
-                  placeholder="Min 6 characters" required disabled={loading}
-                  style={{ paddingRight: 48 }}
-                />
-                <button type="button" className="auth-input-icon" onClick={() => setShowPassword(!showPassword)} tabIndex={-1}>
-                  {showPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
-                </button>
+                <div className="auth-input-wrap">
+                  <input
+                    className="auth-input"
+                    type={showPassword ? 'text' : 'password'}
+                    value={password} onChange={e => setPassword(e.target.value)}
+                    placeholder="Min 6 characters" required disabled={loading}
+                    style={{ paddingRight: 48 }}
+                  />
+                  <button type="button" className="auth-input-icon" onClick={() => setShowPassword(!showPassword)} tabIndex={-1} aria-label={showPassword ? "Hide password" : "Show password"}>
+                    {showPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
+                  </button>
+                </div>
               </div>
 
               {/* Confirm Password */}
               <div className="auth-field auth-anim-5">
                 <label className="auth-label">Confirm Password</label>
-                <input
-                  className="auth-input"
-                  type={showConfirmPassword ? 'text' : 'password'}
-                  value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}
-                  placeholder="Repeat password" required disabled={loading}
-                  style={{ paddingRight: 48 }}
-                />
-                <button type="button" className="auth-input-icon" onClick={() => setShowConfirmPassword(!showConfirmPassword)} tabIndex={-1}>
-                  {showConfirmPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
-                </button>
+                <div className="auth-input-wrap">
+                  <input
+                    className="auth-input"
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}
+                    placeholder="Repeat password" required disabled={loading}
+                    style={{ paddingRight: 48 }}
+                  />
+                  <button type="button" className="auth-input-icon" onClick={() => setShowConfirmPassword(!showConfirmPassword)} tabIndex={-1} aria-label={showConfirmPassword ? "Hide password" : "Show password"}>
+                    {showConfirmPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
+                  </button>
+                </div>
               </div>
 
               {/* ── Referral Code (optional, collapsible) ── */}

@@ -133,7 +133,9 @@ const AUTH_CSS = `
 
 /* Field */
 .auth-field { margin-bottom:18px; position:relative; }
+.auth-input-wrap { position:relative; width:100%; }
 .auth-input {
+  display:block;
   width:100%;padding:13px 16px;
   background:var(--bg);
   border:1px solid var(--border);
@@ -153,9 +155,9 @@ const AUTH_CSS = `
 .auth-input-icon {
   position:absolute;right:14px;top:50%;transform:translateY(-50%);
   background:none;border:none;cursor:pointer;
-  color:var(--text-mute);padding:4px;
+  color:var(--text-mute);padding:4px;margin:0;line-height:0;
   transition:color .2s;
-  display:flex;align-items:center;
+  display:flex;align-items:center;justify-content:center;
 }
 .auth-input-icon:hover { color:var(--text); }
 
@@ -389,36 +391,40 @@ export default function CreateNewPassword() {
               <form onSubmit={handleSubmit}>
                 <div className="auth-field auth-anim-3">
                   <label className="auth-label">New Password</label>
-                  <input
-                    className="auth-input"
-                    type={showNew ? "text" : "password"}
-                    value={newPassword}
-                    onChange={e => setNewPassword(e.target.value)}
-                    placeholder="Min 6 characters"
-                    required
-                    disabled={loading || success}
-                    style={{ paddingRight: 48 }}
-                  />
-                  <button type="button" className="auth-input-icon" onClick={() => setShowNew(!showNew)} tabIndex={-1}>
-                    {showNew ? <FiEyeOff size={16}/> : <FiEye size={16}/>}
-                  </button>
+                  <div className="auth-input-wrap">
+                    <input
+                      className="auth-input"
+                      type={showNew ? "text" : "password"}
+                      value={newPassword}
+                      onChange={e => setNewPassword(e.target.value)}
+                      placeholder="Min 6 characters"
+                      required
+                      disabled={loading || success}
+                      style={{ paddingRight: 48 }}
+                    />
+                    <button type="button" className="auth-input-icon" onClick={() => setShowNew(!showNew)} tabIndex={-1} aria-label={showNew ? "Hide password" : "Show password"}>
+                      {showNew ? <FiEyeOff size={16}/> : <FiEye size={16}/>}
+                    </button>
+                  </div>
                 </div>
 
                 <div className="auth-field auth-anim-3">
                   <label className="auth-label">Confirm New Password</label>
-                  <input
-                    className="auth-input"
-                    type={showConfirm ? "text" : "password"}
-                    value={confirmPassword}
-                    onChange={e => setConfirmPassword(e.target.value)}
-                    placeholder="Repeat password"
-                    required
-                    disabled={loading || success}
-                    style={{ paddingRight: 48 }}
-                  />
-                  <button type="button" className="auth-input-icon" onClick={() => setShowConfirm(!showConfirm)} tabIndex={-1}>
-                    {showConfirm ? <FiEyeOff size={16}/> : <FiEye size={16}/>}
-                  </button>
+                  <div className="auth-input-wrap">
+                    <input
+                      className="auth-input"
+                      type={showConfirm ? "text" : "password"}
+                      value={confirmPassword}
+                      onChange={e => setConfirmPassword(e.target.value)}
+                      placeholder="Repeat password"
+                      required
+                      disabled={loading || success}
+                      style={{ paddingRight: 48 }}
+                    />
+                    <button type="button" className="auth-input-icon" onClick={() => setShowConfirm(!showConfirm)} tabIndex={-1} aria-label={showConfirm ? "Hide password" : "Show password"}>
+                      {showConfirm ? <FiEyeOff size={16}/> : <FiEye size={16}/>}
+                    </button>
+                  </div>
                 </div>
 
                 <button type="submit" className="auth-btn auth-anim-3" disabled={loading || success}>

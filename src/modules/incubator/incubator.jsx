@@ -17,6 +17,7 @@ import postsService from "../../services/postsService";
 import { FaPlus } from "react-icons/fa";
 import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
 import { getUnreadCount } from "../../services/chatService";
+import { openCreateModal } from "../../components/layout/AppShell";
 
 
 import { buildRandomizedFeed } from "../../utils/feedShuffle";
@@ -305,7 +306,7 @@ export default function Incubator() {
         onOpen={() => setShowRisingStartups(true)}
       />
       <button
-        onClick={() => setShowModal(true)}
+        onClick={openCreateModal}
         className={`w-9 h-9 flex items-center justify-center rounded-xl transition-all active:scale-90 ${isDark ? "text-white/70 hover:text-evoa hover:bg-white/8" : "text-gray-600 hover:text-evoa hover:bg-gray-100"}`}
         title="Create Post"
       >

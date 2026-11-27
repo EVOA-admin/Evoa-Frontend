@@ -18,6 +18,7 @@ import postsService from "../../services/postsService";
 import { FaPlus } from "react-icons/fa";
 import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
 import { getUnreadCount } from "../../services/chatService";
+import { openCreateModal } from "../../components/layout/AppShell";
 
 
 import { buildRandomizedFeed } from "../../utils/feedShuffle";
@@ -314,6 +315,13 @@ export default function Viewer() {
         triggerOnly
         onOpen={() => setShowRisingStartups(true)}
       />
+      <button
+        onClick={openCreateModal}
+        className={`w-9 h-9 flex items-center justify-center rounded-xl transition-all active:scale-90 ${isDark ? "text-white/70 hover:text-evoa hover:bg-white/8" : "text-gray-600 hover:text-evoa hover:bg-gray-100"}`}
+        title="Create Post"
+      >
+        <FaPlus size={16} />
+      </button>
       <button
         onClick={() => window.open('https://021.evoa.co.in/', '_blank')}
         className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-white/10 active:scale-90 transition-all"

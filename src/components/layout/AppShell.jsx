@@ -1,9 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useTheme } from "../../contexts/ThemeContext";
 import { useAuth } from "../../contexts/AuthContext";
 import BottomNav from "./BottomNav";
 import DesktopSidebar from "./DesktopSidebar";
 import CreateContentModal from "../shared/CreateContentModal";
+
+export const openCreateModal = () => {
+  window.dispatchEvent(new CustomEvent('evoa:openCreateModal'));
+};
 
 /* ─── EVOA AppShell — Apple Glassmorphism + Instagram Desktop Layout ─── */
 const SHELL_CSS = `
@@ -158,7 +162,22 @@ export default function AppShell({ children }) {
   const isDark = theme === "dark";
   const cls = isDark ? "dark" : "light";
 
+  const rootRef = useRef(null);
   const [isCreateModalOpen, setCreateModalOpen] = useState(false);
+
+  useEffect(() => {
+    const handleOpenModal = () => {
+      // If this AppShell is hidden inside a display:none container, ignore
+      let curr = rootRef.current;
+      while (curr) {
+        if (curr.style && curr.style.display === 'none') return;
+        curr = curr.parentElement;
+      }
+      setCreateModalOpen(true);
+    };
+    window.addEventListener('evoa:openCreateModal', handleOpenModal);
+    return () => window.removeEventListener('evoa:openCreateModal', handleOpenModal);
+  }, []);
 
   const handlePostCreated = (type) => {
     setCreateModalOpen(false);
@@ -166,7 +185,7 @@ export default function AppShell({ children }) {
   };
 
   return (
-    <div className={`evoa-shell-root ${cls}`}>
+    <div ref={rootRef} className={`evoa-shell-root ${cls}`}>
       <style>{SHELL_CSS}</style>
 
       {/* Desktop sidebar — CSS-hidden below 1024px */}

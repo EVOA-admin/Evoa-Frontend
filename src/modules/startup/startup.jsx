@@ -17,6 +17,7 @@ import reelsService from "../../services/reelsService";
 import { getMyStartup, followStartup, unfollowStartup } from "../../services/startupsService";
 import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
 import { getUnreadCount } from "../../services/chatService";
+import { openCreateModal } from "../../components/layout/AppShell";
 
 import { buildRandomizedFeed } from "../../utils/feedShuffle";
 
@@ -253,7 +254,7 @@ export default function Startup() {
         onOpen={() => setShowRisingStartups(true)}
       />
       <button
-        onClick={() => navigate('/choice-role')}
+        onClick={openCreateModal}
         className={`evoa-header-action-btn ${isDark ? "" : ""}`}
         title="Upload Pitch Reel / Post"
       >
